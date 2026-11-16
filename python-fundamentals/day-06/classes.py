@@ -72,36 +72,3 @@ product.quantity = 13
 print(product.quantity)
 product.quantity = -5
 print(product.quantity)
-
-# Try, Except e Finally
-try:
-    number = int(input("Digite um número: "))
-    print(number)
-    
-except ValueError:
-    print("Você precisa digitar um número inteiro!")
-    
-finally:
-    print("Programa finalizado")
-    
-# Exercício 8
-
-try:
-    n1 = int(input("Digite um número: "))
-    n2 = int(input("Digite outro número: "))
-    
-    total = n1/n2
-    print(total)
-
-except ValueError:
-    print("Valor inválido")
-    
-except ZeroDivisionError:
-    print("Divisão inválida")
-    
-finally:
-    print("Operação encerrada")
-
-
-
-    
