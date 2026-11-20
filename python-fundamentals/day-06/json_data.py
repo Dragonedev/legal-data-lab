@@ -78,3 +78,38 @@ del data["category"]
 
 with open("product.json", "w") as file:
      json.dump(data, file)
+     
+# Desafio Integrador
+
+product = {
+    "name": "Mouse G pro",
+    "price": 200.0,
+    "quantity": 5
+}
+
+with open("product.json", "w") as file:
+    json.dump(product, file)
+
+try:
+    
+    with open("product.json", "r") as file:
+        data = json.load(file)
+       
+    print(data["name"])
+    print(data["price"])
+    print(data["quantity"])
+
+    data["price"] = 250.0
+    data["quantity"] = 10 
+    
+    with open("product.json", "w") as file:
+        json.dump(data, file)
+
+except FileNotFoundError:
+    print("File Not Found")
+    
+except json.JSONDecodeError:
+    print("Conteúdo Json inválido")
+
+
+
