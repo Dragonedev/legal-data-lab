@@ -1,22 +1,27 @@
 from models.processo import Processo
 from services import gerenciador
 
-p1 = Processo("12222", "Vitor", "Eduardo", "Criminal", "Concluído")
+try:
+    n = int(input("Digite quantos processos serão cadastrados: "))
+except ValueError as error:
+    print("Entrada inválida")
+    
+for i in range (0,n):
+    print(" ")
+    print(f"Processo #{(i+1)}")
+    print("--------------")
+    numero = input("Digite o número do Processo: ")
+    autor = input("Digite o autor do Processo: ")
+    reu = input("Digite o réu do Processo: ")
+    area = input("Digite a área do Processo: ")
+    status = input("Digite o status do Processo: ")
 
-p2 = Processo("2222", "Lobo", "Cleiton", "Penal", "Pendente")
+    p = Processo(numero, autor, reu, area, status)
 
-p1.exibir_dados()
-p2.exibir_dados()
+    try:
+        gerenciador.cadastrar_processo(p)
 
-p1.atualizar_dados("Em andamento")
-
-p1.exibir_dados()
-
-gerenciador.cadastrar_processo(p1)
-gerenciador.cadastrar_processo(p2)
-
+    except ValueError as error:
+        print(error)
+    
 gerenciador.listar_processos()
-
-resultado = gerenciador.buscar_processo("2222")
-
-resultado.exibir_dados()
